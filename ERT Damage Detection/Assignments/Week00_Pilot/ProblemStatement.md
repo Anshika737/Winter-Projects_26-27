@@ -1,7 +1,7 @@
 # Week 0 — Basic Practice Assignment
 
-**Name:**  
-**GitHub Username:**  
+**Name:**  Poonam
+**GitHub Username:**  poonam77-p
 
 Answer the following questions and complete the Python task.
 
@@ -15,7 +15,7 @@ What is:
 
 Write your answer below.
 
-**Answer:**
+**Answer:** 4
 
 ## Question 2 — Python: Hello World
 
@@ -30,7 +30,7 @@ Save your program in a file named `hello.py`.
 Paste your code below:
 
 ```python
-# Write your code here
+print("Hello, World!")
 ```
 
 ## Question 3 — Basic Python arithmetic
@@ -46,11 +46,14 @@ Save your program in a file named `addition.py`.
 Paste your code below:
 
 ```python
-# Write your code here
+a=10
+b=20
+sum=a+b
+print(sum)
 ```
 
 **Output:**
 
 ```text
-# Paste your program output here
+30
 ```
