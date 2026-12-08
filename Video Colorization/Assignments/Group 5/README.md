@@ -1,5 +1,5 @@
 Aditya Raj 260071  
-shoumik hajarnis 250408  
+Shoumik Hajarnis 250408  
 Samay Shah 250962  
 Medhasai Arun 250654  
 Meesala Pavan Kumar Naidu 250656  
