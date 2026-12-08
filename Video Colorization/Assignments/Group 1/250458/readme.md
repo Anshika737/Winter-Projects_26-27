@@ -10,9 +10,3 @@
 
 ---
 
-| | |
-| :--- | :--- |
-| **Name** | Ishaan Gupta |
-| **Roll Number** | 250458 |
-| **Department** | Materials Science and Engineering (MSE) |
-| **GitHub** | [@Ishaan572](https://github.com/Ishaan572) |
