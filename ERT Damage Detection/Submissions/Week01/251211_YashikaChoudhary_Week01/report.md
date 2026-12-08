@@ -115,6 +115,17 @@ From this simulation, I learned that increasing measurement noise increases the 
 
 
 
+Part E
+
+I used ChatGPT to \ implement the least squares functions, understand the Python code, and analyse the residual plots and simulation results.
+
+One issue I encountered was that the initial code assumed that the uploaded files were in Colab's working directory. However, my files were uploaded to the root directory, which caused a ModuleNotFoundError. I had to modify the module search path and the data file path to resolve this error.
+
+I executed the code in Google Colab and verified the numerical results and plots using my personalised dataset.
+
+
+
+
 
 
 
