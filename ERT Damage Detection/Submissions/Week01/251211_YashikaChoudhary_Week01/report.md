@@ -94,6 +94,27 @@ E₁ = J/σ₁ = 16.601424 V/m
 E₂ = J/σ₂ = 51.443047 V/m
 
 
+Part D: 
+(Prediction done in prediction.md before)
+I predicted that doubling the probe noise would approximately double the standard deviation of the estimated conductivity σ₁.
+
+Simulation results:
+Using the offset fit from Part C as the reference model, I generated 500 fake datasets for each noise level.
+
+~Noise standard deviation (V) : Standard deviation of σ₁ (S/m) 
+->0.005 : 0.00476112 
+->0.010 : 0.00942245 
+The ratio of the two standard deviations is 1.97904, compared to the predicted ratio of 2.
+
+Conclusion
+The simulation results agree closely with prediction. Doubling the probe noise increased the spread of the estimated conductivity by a factor of 1.979 instead of exactly 2.
+
+The difference is approximately 1.05%, which may be due to the finite number of simulations and the reciprocal relationship between conductivity and resistivity.
+
+From this simulation, I learned that increasing measurement noise increases the uncertainty in the estimated conductivity approximately proportionally.
+
+
+
 
 
 
