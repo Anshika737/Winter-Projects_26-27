@@ -31,7 +31,7 @@ Paste your code below:
 
 ```python
 # Write your code here
-print("Hello, World!)
+print("Hello, World!")
 ```
 
 ## Question 3 — Basic Python arithmetic
