@@ -52,7 +52,7 @@ Using the 2-column design matrix $\big[J\max(d - x, 0),\ J(L - \max(x, d))\big]$
 
 Inspecting the residual plot $r_i = v_i - \hat{v}_i$ against position $x$ with a vertical dashed line at $x = d = 0.0646\text{ m}$:
 
-- There is a clear systematic V-shaped pattern rather than random noise: residuals start slightly positive near $x = 0.0056\text{ m}$ ($+1.96\text{ mV}$), drift steadily negative toward the interface ($-27.88\text{ mV}$ at $x = 0.0550\text{ m}$ and $-18.28\text{ mV}$ at $x = 0.0633\text{ m}$), and then climb sharply positive for $x > d$ up to $+63.52\text{ mV}$ at $x = 0.0868\text{ m}$.
+- There is a clear systematic trend across the two layers rather than random noise: in layer 1 ($x < d$), residuals start near $+1.96\text{ mV}$ at $x = 0.0056\text{ m}$ and drift steadily downward to $-27.88\text{ mV}$ at $x = 0.0550\text{ m}$ ($-18.28\text{ mV}$ at $x = 0.0633\text{ m}$), then jump past the interface $x = d$ into positive values in layer 2 ($+19.95\text{ mV}$ at $x = 0.0762\text{ m}$ climbing to $+63.52\text{ mV}$ at $x = 0.0868\text{ m}$).
 - The residual RMS is $19.6917\text{ mV}$ ($0.01969\text{ V}$), nearly $4\times$ larger than $\sigma_{\text{noise}} = 5.0000\text{ mV}$ ($0.005\text{ V}$), because forcing the voltage to $0$ at $x = L$ omits a constant voltage offset in the measurements.
 
 ---
@@ -70,7 +70,7 @@ Including the constant offset column (`offset=True`) gives:
 ![Residuals for offset=True](figures/residuals_offset_true.png)
 
 **Model Selection:**
-- The `offset=True` residual RMS of $0.0051895953\text{ V}$ ($5.1896\text{ mV}$) matches the known probe noise $\sigma_{\text{noise}} = 0.005\text{ V}$ ($5.0000\text{ mV}$), and the residuals scatter randomly around $0\text{ mV}$ across $x = d = 0.0646\text{ m}$ without any V-shaped trend.
+- The `offset=True` residual RMS of $0.0051895953\text{ V}$ ($5.1896\text{ mV}$) matches the known probe noise $\sigma_{\text{noise}} = 0.005\text{ V}$ ($5.0000\text{ mV}$), and the residuals scatter randomly around $0\text{ mV}$ across $x = d = 0.0646\text{ m}$ without any layer-dependent drift or jump at the interface.
 - Therefore, **`offset=True`** is the trustworthy model because $\hat{v}_0 \approx 0.1074\text{ V}$ captures the constant baseline offset and leaves only measurement noise in the residuals.
 
 ---
@@ -104,7 +104,7 @@ Simulating $500$ noisy realizations around the `offset=True` fit at $\sigma = 0.
 
 **Interpretation:**
 - The sample mean of $\hat{\sigma}_1$ stays centered around $\approx 0.921\text{ S/m}$ across both noise levels, showing no significant bias from zero-mean Gaussian probe noise.
-- Doubling the probe noise standard deviation from $0.005\text{ V}$ to $0.01\text{ V}$ increases $\text{std}(\hat{\sigma}_1)$ by a factor of $1.9987 \approx 2.0$, matching the theoretical linear scaling of least-squares estimators with additive noise amplitude.
+- Doubling the probe noise standard deviation from $0.005\text{ V}$ to $0.01\text{ V}$ increases $\text{std}(\hat{\sigma}_1)$ by a factor of $1.9987 \approx 2.0$, matching the theoretical linear scaling of least-squares estimators with additive noise amplitude. The ratio differs slightly from $2.0000$ because $500$ trials is a finite Monte Carlo sample (with independent random noise draws at each noise level, so sample standard deviations carry finite-sample variance rather than equaling the exact $N \to \infty$ limit).
 
 ## Part E: AI Use and Hygiene
 
