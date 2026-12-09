@@ -1,5 +1,8 @@
-**Name:**  Poonam
-**GitHub Username:**  poonam77-p
+# Week 0 — Basic Practice Assignment
+
+**Name:** Poonam
+**GitHub Username:**poonam77-p 
+
 Answer the following questions and complete the Python task.
 
 ## Question 1 — Mathematics
@@ -12,7 +15,7 @@ What is:
 
 Write your answer below.
 
-**Answer:** 4
+**Answer:**4
 
 ## Question 2 — Python: Hello World
 
@@ -43,7 +46,7 @@ Save your program in a file named `addition.py`.
 Paste your code below:
 
 ```python
-a=10 
+a=10
 b=20
 sum=a+b
 print(sum)
