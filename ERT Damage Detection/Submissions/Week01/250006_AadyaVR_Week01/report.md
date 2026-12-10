@@ -111,6 +111,8 @@ I plotted the residuals against probe position x in millivolts (mV), with a vert
 The residual plot is saved as:
 
 `figures/residuals_2param.png`
+<img width="2328" height="1407" alt="residuals_2param" src="https://github.com/user-attachments/assets/ecb94e38-596e-453c-bcab-2901d7868f5b" />
+
 
 ### C2. Analysis of two-parameter residuals
 
@@ -167,6 +169,8 @@ The residual plot is saved as:
 `figures/residuals_3param.png`
 
 Including the constant voltage offset reduces the residual RMS from 49.3103 mV to 3.9839 mV. This is a substantial improvement. I trust the three-parameter model more because its residuals are much smaller and are consistent in size with the measurement noise.
+<img width="2341" height="1407" alt="residuals_3param" src="https://github.com/user-attachments/assets/157efd0f-d875-4511-a293-650e67b8f51d" />
+
 
 ### C4. Comparison with scikit-learn
 
