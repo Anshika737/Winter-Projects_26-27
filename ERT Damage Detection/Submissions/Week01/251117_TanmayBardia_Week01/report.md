@@ -51,6 +51,17 @@ Fitting `LinearRegression()` with default settings on `design_matrix(..., offset
 
 ## Part D: Predict, Then Check
 
+- **Prediction (committed in `predictions.md`):** The spread of $\hat{\sigma}_1$ would grow by a factor of $2$ (roughly double). Because $\hat{\theta}$ is linear in the noisy voltages $v$, doubling `noise_std` doubles the standard deviation of $\hat{\rho}_1$; since $\sigma_1 = 1/\rho_1$, first-order error propagation gives $\Delta\sigma_1 \approx -\Delta\rho_1 / \rho_1^2$, which stays linear in $\Delta\rho_1$ for small noise.
+- **Simulation results (500 trials using the 3-parameter offset fit as truth, $\sigma_1 = 1.026291\text{ S/m}$):**
+  - At $1\times$ `noise_std` ($5.00\text{ mV}$): $\text{std}(\hat{\sigma}_1) = 0.007164\text{ S/m}$ (mean $= 1.026033\text{ S/m}$)
+  - At $2\times$ `noise_std` ($10.00\text{ mV}$): $\text{std}(\hat{\sigma}_1) = 0.014639\text{ S/m}$ (mean $= 1.026055\text{ S/m}$)
+  - **Ratio (`2x / 1x`):** $2.0436$
+
+![Part D sigma1 spread](figures/partd_sigma1_spread.png)
+
+- **What I learned from the difference:** The observed ratio ($2.0436$) agrees closely with the predicted factor of $2$ (about $2.2\%$ higher). Because the relative error in $\hat{\sigma}_1$ is small ($\approx 0.7\%$ at $1\times$ and $\approx 1.4\%$ at $2\times$), the linear approximation $\Delta\sigma_1 \approx -\Delta\rho_1/\rho_1^2$ works well; the slight excess above $2.0$ is expected from finite-sample Monte Carlo randomness across $500$ trials (along with a tiny nonlinearity from $1/\hat{\rho}_1$ curving upward at larger fluctuations).
+
+---
 
 ## Part E: AI Use and Hygiene
 
