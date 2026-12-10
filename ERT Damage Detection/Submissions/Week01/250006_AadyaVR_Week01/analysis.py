@@ -120,6 +120,12 @@ plt.savefig(os.path.join(FIGURES_DIR, "residuals_3param.png"),
 
 plt.show()
 
+E1 = J / result_3["sigma1"]
+E2 = J / result_3["sigma2"]
+
+print("E1:", E1)
+print("E2:", E2)
+
 
 # ==========================================
 # PART C4: SCIKIT-LEARN COMPARISON
@@ -137,3 +143,30 @@ print("\nScikit-learn results")
 print("Sigma1:", sigma1_sklearn)
 print("Sigma2:", sigma2_sklearn)
 print("Intercept:", model.intercept_)
+
+
+# Part D: Monte Carlo simulation
+rng = np.random.default_rng(42)
+
+n_simulations = 500
+sigma1_spread = []
+
+for noise_level in [noise_std, 2 * noise_std]:
+    estimates = []
+
+    for _ in range(n_simulations):
+        noisy_v = v + rng.normal(0, noise_level, size=v.shape)
+
+        result = fit_bar(
+            x, noisy_v, d, L, current, area, offset=True
+        )
+
+        estimates.append(result["sigma1"])
+
+    spread = np.std(estimates, ddof=1)
+    sigma1_spread.append(spread)
+
+    print(
+        f"Noise std = {noise_level:.6f} V: "
+        f"sigma1 spread = {spread:.6f} S/m"
+    )
