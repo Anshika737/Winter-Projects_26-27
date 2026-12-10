@@ -16,6 +16,7 @@ In steady state no charge piles up anywhere, so ∇·**J** = 0. The sides are in
 Physically, the same current I that enters layer 1 has to leave through layer 2, through the same area A, so J = I/A in both layers.
 
 **A2. What is continuous at x = d?**
+
 - **J** (the normal component) is **continuous**, from A1.
 - **φ** is **continuous**: a jump in potential would need an infinite field at the interface.
 - **E** **jumps**: by Ohm's law E = J/σ, and J is the same on both sides, so
@@ -31,10 +32,10 @@ Physically, the same current I that enters layer 1 has to leave through layer 2,
 
 ### C1. Two-parameter fit (no offset)
 
-| | value |
-|---|---|
-| σ₁ | **1.0667 S/m** |
-| σ₂ | **0.3769 S/m** |
+|              | value                      |
+| ------------ | -------------------------- |
+| σ₁           | **1.0667 S/m**             |
+| σ₂           | **0.3769 S/m**             |
 | residual RMS | 23.2 mV (4.65 × noise_std) |
 
 ![C1 residuals](figures/C1_residuals_2param.png)
@@ -46,17 +47,17 @@ Physically, the same current I that enters layer 1 has to leave through layer 2,
 - The RMS is **23.2 mV, 4.65× noise_std**. Pure noise would give about 5 mV.
 - The residuals follow a smooth **U/V shape**: about **+9 mV** near x = 0.3 cm, down to about **−20 to −23 mV** around x = 2.3–4.1 cm (on both sides of the interface), back through 0 near x = 5–5.7 cm, then rising steadily to **+48 to +53 mV** at the grounded end (x = 9.1–9.2 cm).
 - They change sign only **4 times in 24 gaps**. Independent noise would change sign about 12 times.
-- The worst misfit is at the end nearest ground, where the model *forces* φ(L) = 0. The data there sit about 50 mV above the model.
+- The worst misfit is at the end nearest ground, where the model _forces_ φ(L) = 0. The data there sit about 50 mV above the model.
 
 So the model is missing something. The large positive residuals near x = L suggest that the measured voltages have a constant shift that the model doesn't allow for. The fit tries to absorb that shift by tilting both lines, which pushes σ₁ up and σ₂ down. That tilting is what creates the U shape.
 
 ### C3. Three-parameter fit (with offset v₀)
 
-| | value |
-|---|---|
-| σ₁ | **0.9467 S/m** |
-| σ₂ | **0.3977 S/m** |
-| v₀ | **+61.7 mV** |
+|              | value                          |
+| ------------ | ------------------------------ |
+| σ₁           | **0.9467 S/m**                 |
+| σ₂           | **0.3977 S/m**                 |
+| v₀           | **+61.7 mV**                   |
 | residual RMS | **5.68 mV (1.14 × noise_std)** |
 
 ![C3 residuals](figures/C3_residuals_3param.png)
@@ -75,10 +76,11 @@ Leaving out v₀ doesn't only make the fit worse. It **biases** both conductivit
 
 On `design_matrix(..., offset=False)` with default settings, scikit-learn gives σ₁ = 0.94669 S/m and σ₂ = 0.39770 S/m with intercept 0.06173 V. **This agrees with my offset (3-parameter) fit**, to about 12 significant figures, not with the 2-parameter fit.
 
-The setting responsible is **`fit_intercept=True`**, which is the default. scikit-learn adds its own constant column, so even with only two columns in my matrix it fits ρ₁, ρ₂ *and* an intercept, and that intercept is exactly v₀.
+The setting responsible is **`fit_intercept=True`**, which is the default. scikit-learn adds its own constant column, so even with only two columns in my matrix it fits ρ₁, ρ₂ _and_ an intercept, and that intercept is exactly v₀.
 With `LinearRegression(fit_intercept=False)` it gives 1.06673 and 0.37691, the same as my 2-parameter fit.
 
 ### Fields (offset fit)
+
 E₁ = J/σ₁ = **10.56 V/m**, E₂ = J/σ₂ = **25.14 V/m**.
 
 ---
@@ -89,15 +91,15 @@ E₁ = J/σ₁ = **10.56 V/m**, E₂ = J/σ₂ = **25.14 V/m**.
 
 **Check.** I used my offset fit (σ₁ = 0.9467, σ₂ = 0.3977, v₀ = 0.0617) as the truth. I made 500 fake datasets at my 25 probe positions with Gaussian noise, fitted each with `offset=True`, and took the standard deviation of the 500 σ̂₁ values (random seed 250972).
 
-| noise | std(σ̂₁) | mean σ̂₁ |
-|---|---|---|
-| noise_std = 5 mV | **0.01176 S/m** | 0.94718 |
+| noise                 | std(σ̂₁)         | mean σ̂₁ |
+| --------------------- | --------------- | ------- |
+| noise_std = 5 mV      | **0.01176 S/m** | 0.94718 |
 | 2 × noise_std = 10 mV | **0.02304 S/m** | 0.94646 |
-| **ratio** | **1.96** | |
+| **ratio**             | **1.96**        |         |
 
 **What I learned.** The ratio of 1.96 is close to my prediction of 2.
 The difference is about the size expected from using only 500 samples. The standard deviation of 500 samples has roughly 1/√(2·499) ≈ 3% relative error, so the ratio of two of them is uncertain by about 4.5%, and 1.96 is within one standard error of 2.
-I also guessed that nonlinearity might push the ratio slightly *above* 2. That effect is far too small to see here: with σ₁ uncertain by only 1–2%, 1/ρ is essentially linear.
+I also guessed that nonlinearity might push the ratio slightly _above_ 2. That effect is far too small to see here: with σ₁ uncertain by only 1–2%, 1/ρ is essentially linear.
 As a cross-check, linear error propagation, std(σ̂₁) ≈ σ₁² · noise_std · √[(AᵀA)⁻¹]₁₁, predicts 0.01169 S/m at 1× noise, within 1% of the simulation.
 The mean of σ̂₁ stays at the truth at both noise levels, so more noise makes the estimate less precise but not biased.
 
@@ -105,8 +107,8 @@ The mean of σ̂₁ stays at the truth at both noise levels, so more noise makes
 
 ## Part E: AI use
 
-**What I used AI for:** <!-- TODO Samyak: rewrite this in your own words -->
-I used Claude (Anthropic's AI assistant, in Claude Code) for a large part of this assignment. It implemented the four functions in `week01.py`, wrote `run_week01.py` (fits, plots, scikit-learn comparison, Monte Carlo), and drafted this report and `predictions.md` from the numbers the script produced. I reviewed the outputs and plots.
+**What I used AI for:**
+I used Claude (Anthropic's AI assistant) for a large part of this assignment. It implemented the four functions in `week01.py`, wrote `run_week01.py` (fits, plots, scikit-learn comparison, Monte Carlo), and drafted this report and `predictions.md` from the numbers the script produced. I reviewed the outputs and plots.
 
-**One thing it got wrong or I had to change:** <!-- TODO Samyak: replace with something you actually checked or changed -->
+**One thing it got wrong or I had to change:**
 Its first version of the analysis script imported a function (`solve_lstsq`) that it never used, which had to be removed. Its Part D prediction also expected the ratio to be "very slightly above 2" because σ = 1/ρ is nonlinear. The simulation gave 1.96, which showed that this effect is negligible at my noise level and that the leftover difference is Monte Carlo sampling error.
