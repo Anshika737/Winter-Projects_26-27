@@ -69,6 +69,43 @@ def save_voltage_plot(x, v, d, L, J, res2, res3, out_path):
     plt.close(fig)
 
 
+def simulate_sigma1(v_true, x, d, L, current, area, noise_level, n_trials, rng):
+    samples = np.empty(n_trials, dtype=float)
+    for i in range(n_trials):
+        v_fake = v_true + rng.normal(0.0, noise_level, size=len(x))
+        samples[i] = fit_bar(x, v_fake, d, L, current, area, offset=True)["sigma1"]
+    return samples
+
+
+def save_partd_plot(samples_1x, samples_2x, sigma1_true, noise_std, out_path):
+    std_1x = float(np.std(samples_1x, ddof=1))
+    std_2x = float(np.std(samples_2x, ddof=1))
+
+    fig, ax = plt.subplots(figsize=(7, 4))
+    bins = np.linspace(
+        min(samples_1x.min(), samples_2x.min()),
+        max(samples_1x.max(), samples_2x.max()),
+        30,
+    )
+    ax.hist(
+        samples_2x, bins=bins, alpha=0.55,
+        label=f"2x noise ({2 * noise_std * 1e3:.1f} mV): std = {std_2x:.5f} S/m",
+    )
+    ax.hist(
+        samples_1x, bins=bins, alpha=0.7,
+        label=f"1x noise ({noise_std * 1e3:.1f} mV): std = {std_1x:.5f} S/m",
+    )
+    ax.axvline(sigma1_true, color="black", linestyle="--", linewidth=1.2, label=f"Truth $\\sigma_1 = {sigma1_true:.4f}$ S/m")
+    ax.set_xlabel("Estimated $\\hat{\\sigma}_1$ [S/m]")
+    ax.set_ylabel("Count (out of 500 trials)")
+    ax.set_title("Part D: Spread of $\\hat{\\sigma}_1$ at 1x vs. 2x Probe Noise")
+    ax.grid(True, alpha=0.3)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
+
+
 res2 = fit_bar(x, v, d, L, current, area, offset=False)
 v_hat2 = voltage_from_pred(x, d, L, J, res2)
 resid2 = v - v_hat2
@@ -110,3 +147,16 @@ order = np.argsort(x)
 print("Sorted 2-param residuals (x [m], resid [mV]):")
 for xi, ri in zip(x[order], resid2[order] * 1e3):
     print(f"  x={xi:.5f}, resid={ri:+.2f} mV")
+
+rng = np.random.default_rng(42)
+n_trials = 500
+samples_1x = simulate_sigma1(v_hat3, x, d, L, current, area, noise_std, n_trials, rng)
+samples_2x = simulate_sigma1(v_hat3, x, d, L, current, area, 2.0 * noise_std, n_trials, rng)
+std_1x = float(np.std(samples_1x, ddof=1))
+std_2x = float(np.std(samples_2x, ddof=1))
+save_partd_plot(samples_1x, samples_2x, res3["sigma1"], noise_std, FIG_DIR / "partd_sigma1_spread.png")
+
+print(f"\nPart D ({n_trials} trials):")
+print(f"  1x noise ({noise_std * 1e3:.2f} mV): mean={samples_1x.mean():.6f} S/m, std={std_1x:.6f} S/m")
+print(f"  2x noise ({2 * noise_std * 1e3:.2f} mV): mean={samples_2x.mean():.6f} S/m, std={std_2x:.6f} S/m")
+print(f"  ratio std_2x / std_1x = {std_2x / std_1x:.4f}")
