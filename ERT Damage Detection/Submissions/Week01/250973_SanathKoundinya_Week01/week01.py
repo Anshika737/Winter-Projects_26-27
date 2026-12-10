@@ -23,18 +23,28 @@ def design_matrix(x, d, L, J, offset=True):
     J  : current density I/A [A/m^2]
     Returns an array of shape (len(x), 2) or (len(x), 3).
     """
-    raise NotImplementedError  # TODO
+    x = np.asarray(x, dtype=float)
+    layer1_column = J * np.maximum(d - x, 0.0)
+    layer2_column = J * (L - np.maximum(x, d))
+    columns = [layer1_column, layer2_column]
+    if offset:
+        columns.append(np.ones_like(x))
+    return np.column_stack(columns)
 
 
 def solve_normal(A, b):
     """Solve min ||A theta - b|| with the normal equations (A^T A) theta = A^T b.
     Use np.linalg.solve, not lstsq or inv."""
-    raise NotImplementedError  # TODO
+    A = np.asarray(A, dtype=float)
+    b = np.asarray(b, dtype=float)
+    return np.linalg.solve(A.T @ A, A.T @ b)
 
 
 def solve_lstsq(A, b):
     """Solve min ||A theta - b|| with np.linalg.lstsq."""
-    raise NotImplementedError  # TODO
+    A = np.asarray(A, dtype=float)
+    b = np.asarray(b, dtype=float)
+    return np.linalg.lstsq(A, b, rcond=None)[0]
 
 
 def fit_bar(x, v, d, L, current, area, offset=True):
@@ -43,4 +53,14 @@ def fit_bar(x, v, d, L, current, area, offset=True):
     Returns a dict with keys 'sigma1', 'sigma2' [S/m] and 'v0' [V]
     ('v0' must be 0.0 when offset=False). Use solve_lstsq.
     """
-    raise NotImplementedError  # TODO
+    current_density = current / area
+    design = design_matrix(x, d, L, current_density, offset=offset)
+    theta = solve_lstsq(design, np.asarray(v, dtype=float))
+    resistivity_layer1 = theta[0]
+    resistivity_layer2 = theta[1]
+    voltage_offset = float(theta[2]) if offset else 0.0
+    return {
+        "sigma1": float(1.0 / resistivity_layer1),
+        "sigma2": float(1.0 / resistivity_layer2),
+        "v0": voltage_offset,
+    }
