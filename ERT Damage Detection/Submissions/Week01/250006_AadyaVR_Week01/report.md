@@ -20,17 +20,37 @@ For my dataset, the current density is:
 
 `J = 20.0 A/m²`
 
-### A2. Interface conditions
+### A2. Continuity and Jump at x = d
 
-At the interface between the two materials, electric potential and normal current density are continuous, assuming an ideal interface with no additional contact resistance.
+- **Continuous across x = d:** Voltage φ(x) and current density J are continuous at the interface between the two layers.
 
-The relationship between current density, conductivity and electric field is:
+  The voltage formula is:
 
-`J = σE`
+  `φ(x) = Jρ1 max(d − x, 0) + Jρ2 [L − max(x, d)]`
 
-Since current density is the same in both layers, the electric field can change when conductivity changes.
+  - **For x < d:**
 
-`E2/E1 = σ1/σ2`
+    `lim(x→d−) φ(x) = Jρ1(d − d) + Jρ2(L − d)`
+
+    `= Jρ2(L − d)`
+
+  - **For x > d:**
+
+    `lim(x→d+) φ(x) = Jρ1(0) + Jρ2(L − d)`
+
+    `= Jρ2(L − d)`
+
+  - **At x = d:**
+
+    `φ(d) = Jρ2(L − d)`
+
+    Both left-hand and right-hand limits are equal to φ(d). Hence, the voltage φ(x) is continuous at x = d.
+
+- **Jump across x = d:** The electric field E(x) jumps at the interface because conductivity changes from σ1 to σ2, while current density J stays constant.
+
+- **Ratio E2/E1:** Using `E = J/σ` (from `J = σE`),
+
+  `E2/E1 = (J/σ2)/(J/σ1) = σ1/σ2`
 
 ## B. Implementation
 
