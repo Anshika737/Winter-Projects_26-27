@@ -33,3 +33,15 @@ C4. Scikit-learn comparison
 
 I also fitted the data using scikit-learn's LinearRegression() with its default settings. Its result matched the fit with offset=True.
 This is because LinearRegression() has fit_intercept=True by default. It automatically adds a constant intercept to the model. If we set fit_intercept=False, this automatic intercept would not be added.
+
+
+Part D: Predict, then Check
+
+I predicted that doubling the probe noise would double the spread of the estimated sigma1.
+I generated 500 simulated datasets using the original noise and another 500 datasets using double the noise.
+The standard deviation of the sigma1 estimates was:
+ Original noise (0.005 V): 0.01136664 S/m
+ Double noise (0.010 V): 0.02358133 S/m
+The ratio of the two spreads was 2.07461.
+The result is close to my prediction. When the noise was doubled, the spread also became approximately twice as large. This shows that higher measurement noise causes more variation in the estimated conductivity.
+
