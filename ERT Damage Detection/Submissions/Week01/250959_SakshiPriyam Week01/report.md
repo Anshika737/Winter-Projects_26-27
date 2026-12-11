@@ -45,3 +45,7 @@ The standard deviation of the sigma1 estimates was:
 The ratio of the two spreads was 2.07461.
 The result is close to my prediction. When the noise was doubled, the spread also became approximately twice as large. This shows that higher measurement noise causes more variation in the estimated conductivity.
 
+Part E: AI Use
+
+I used ChatGPT to understand the least squares method, get help with Python code, and fix some plotting issues. I also checked the code by running it in Google Colab.
+One issue I faced was that my plot was getting saved as a blank image. I corrected this by saving the plot before displaying it.
