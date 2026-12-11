@@ -32,3 +32,24 @@ The three-parameter model performs better than the two-parameter model. Its resi
 **C4. Comparison with LinearRegression**
 
 The results obtained using sklearn LinearRegression agree with the three-parameter least-squares fit because LinearRegression uses an intercept by default. Both methods estimate the same conductivity values and voltage offset (up to numerical precision).
+
+## D. Predict, then check
+
+**D1. Prediction**
+
+Before running the simulations, I predicted that doubling the probe noise would approximately double the spread of the estimated conductivity σ₁.
+
+**D2. Simulation results**
+
+I performed 500 simulations using the original noise level and another 500 simulations using twice the original noise level.
+
+The standard deviation of the estimated conductivity σ₁ was:
+
+- Original noise: 0.017344 S/m
+- Doubled noise: 0.035520 S/m
+
+The ratio of the two standard deviations was approximately 2.048.
+
+**D3. Conclusion**
+
+The simulation results support my initial prediction. Doubling the probe noise approximately doubled the spread of the estimated conductivity σ₁. The small deviation from exactly 2 is due to random variation in the simulated datasets.
