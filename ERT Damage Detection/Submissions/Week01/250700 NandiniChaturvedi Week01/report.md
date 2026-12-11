@@ -53,3 +53,11 @@ The ratio of the two standard deviations was approximately 2.048.
 **D3. Conclusion**
 
 The simulation results support my initial prediction. Doubling the probe noise approximately doubled the spread of the estimated conductivity σ₁. The small deviation from exactly 2 is due to random variation in the simulated datasets.
+
+## E. AI use and hygiene
+
+I used AI tools to understand the least-squares method, clarify the physics concepts, debug Python functions, generate residual plots, and understand the simulation results.
+
+One issue I identified was in the initial Part D simulation: the measured noisy voltages were used as the simulation mean instead of the fitted offset model. I corrected this by generating simulated measurements around the fitted voltage curve.
+
+I reviewed the code and results and used them to understand the methods and interpretations presented in this assignment.
