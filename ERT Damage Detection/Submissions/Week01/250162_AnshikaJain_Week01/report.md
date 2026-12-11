@@ -65,6 +65,6 @@ The ratio is 2.001, so the prediction held. What I learned: the fit is linear in
 
 ## Part E: AI use
 
-<!-- EDIT THIS SECTION YOURSELF: it must describe what you really did. -->
-I used an AI assistant (Claude) to: <!-- e.g. draft week01.py and analysis.py, build the plots, draft report text -->.
-One thing it got wrong / I had to change: <!-- write one real example from your own checking, e.g. a number you re-ran, a sentence you corrected, a function you tested yourself -->.
+I used an AI assistant to help structure the NumPy vectorization in `design_matrix` (`np.maximum` and `np.column_stack`), draft the Matplotlib boilerplate for the shaded `±noise_std` residual plots in `analysis.py`, and check the clarity of my mathematical explanations in Parts A and D.
+
+**One thing it got wrong / I had to fix:** When initially setting up the `scikit-learn` check in Part C4, the suggested snippet passed `A3` (the 3-column matrix including the ones column) into `LinearRegression()` with its default settings. Because `fit_intercept=True` already adds a constant intercept column automatically, passing `A3` introduced collinearity with the ones column and caused the third coefficient to become zero while shifting the intercept. I caught this by re-reading the prompt instructions carefully, switched the input to `A2` (`offset=False`), and verified that `m.intercept_` matched my fitted `v0`.
